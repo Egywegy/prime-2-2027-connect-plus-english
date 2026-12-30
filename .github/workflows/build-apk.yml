@@ -19,12 +19,12 @@ jobs:
         run: |
           A=app/src/main/assets
           total=0
-          if ls full/adam.html.part* >/dev/null 2>&1; then
-            total=$(cat full/adam.html.part* | wc -c)
+          if ls full/adam-full.part* >/dev/null 2>&1; then
+            total=$(cat full/adam-full.part* | wc -c)
           fi
           echo "part bytes in repo: $total"
           if [ "$total" = "55498978" ]; then
-            cat full/adam.html.part* > "$A/adam.html"
+            cat full/adam-full.part* > "$A/adam.html"
             SIZE=$(stat -c%s "$A/adam.html")
             MD5=$(md5sum "$A/adam.html" | cut -d' ' -f1)
             echo "assembled: size=$SIZE md5=$MD5"
