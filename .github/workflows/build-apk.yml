@@ -18,8 +18,13 @@ jobs:
       - name: Assemble full-quality HTML
         run: |
           A=app/src/main/assets
-          if [ -f full/adam.html.part0 ] && [ -f full/adam.html.part1 ] && [ -f full/adam.html.part2 ]; then
-            cat full/adam.html.part0 full/adam.html.part1 full/adam.html.part2 > "$A/adam.html"
+          total=0
+          if ls full/adam.html.part* >/dev/null 2>&1; then
+            total=$(cat full/adam.html.part* | wc -c)
+          fi
+          echo "part bytes in repo: $total"
+          if [ "$total" = "55498978" ]; then
+            cat full/adam.html.part* > "$A/adam.html"
             SIZE=$(stat -c%s "$A/adam.html")
             MD5=$(md5sum "$A/adam.html" | cut -d' ' -f1)
             echo "assembled: size=$SIZE md5=$MD5"
@@ -27,8 +32,11 @@ jobs:
               echo "::error::assembled HTML does not match the expected full-quality file"
               exit 1
             fi
+          elif [ -f "$A/adam.html" ]; then
+            echo "parts incomplete; using the committed adam.html"
           else
-            echo "parts not in repo yet; building with the committed adam.html"
+            echo "::error::no lesson HTML to package"
+            exit 1
           fi
           ls -l "$A"
 
