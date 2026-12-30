@@ -15,23 +15,10 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
-      - name: Remove upload scratch files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -f full/test13.bin ]; then
-            git rm -q --ignore-unmatch "full/probe.txt" "full/test13.bin" "full/adam.html (3).part1" "full/adam.html (4).part0" "app/src/main/assets/adam.html"
-            if ! git diff --cached --quiet; then
-              git commit -m "Remove upload scratch files and the old compressed lesson file"
-              git push origin HEAD:main
-            fi
-          else
-            echo "no scratch files left"
-          fi
-
       - name: Assemble full-quality HTML
         run: |
           A=app/src/main/assets
+          mkdir -p "$A"
           total=0
           if ls full/adam-full.part* >/dev/null 2>&1; then
             total=$(cat full/adam-full.part* | wc -c)
