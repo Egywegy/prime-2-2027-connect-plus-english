@@ -14,6 +14,17 @@ android {
         versionName "1.0"
     }
 
+    // A fixed key so a new build installs over the previous one on the phone
+    // instead of forcing an uninstall first.
+    signingConfigs {
+        adam {
+            storeFile file('adamlessons.jks')
+            storePassword 'adamlessons2027'
+            keyAlias 'adamlessons'
+            keyPassword 'adamlessons2027'
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -27,11 +38,12 @@ android {
         debug {
             minifyEnabled false
             shrinkResources false
+            signingConfig signingConfigs.adam
         }
         release {
             minifyEnabled false
             shrinkResources false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.adam
         }
     }
 
