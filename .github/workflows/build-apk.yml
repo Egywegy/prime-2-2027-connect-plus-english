@@ -24,12 +24,12 @@ jobs:
             total=$(cat full/adam-full.part* | wc -c)
           fi
           echo "part bytes in repo: $total"
-          if [ "$total" = "55498978" ]; then
+          if [ "$total" = "55506972" ]; then
             cat full/adam-full.part* > "$A/adam.html"
             SIZE=$(stat -c%s "$A/adam.html")
             MD5=$(md5sum "$A/adam.html" | cut -d' ' -f1)
             echo "assembled: size=$SIZE md5=$MD5"
-            if [ "$SIZE" != "55498978" ] || [ "$MD5" != "9d5e9107794b9e3a82ec098c95efa989" ]; then
+            if [ "$SIZE" != "55506972" ] || [ "$MD5" != "52fd4d74f917ca25f1e1916448b356bb" ]; then
               echo "::error::assembled HTML does not match the expected full-quality file"
               exit 1
             fi
@@ -74,8 +74,9 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: دروس آدم — v1.0
+          tag_name: v1.1
+          name: دروس آدم — v1.1
           body: |
             نسخة أندرويد من دروس آدم — تعمل بدون إنترنت.
+            الجديد في v1.1: امتحان تدريبي لكل درس من الدروس الـ17 (Present Simple → Past Simple)، من 6 لـ8 أسئلة اختيار من متعدد، بدون وقت، والنتيجة بتظهر في آخر الامتحان بس، وينفع يعيده من الأول.
           files: app/build/outputs/apk/debug/app-debug.apk
