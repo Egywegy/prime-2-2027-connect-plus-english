@@ -24,12 +24,12 @@ jobs:
             total=$(cat full/adam-full.part* | wc -c)
           fi
           echo "part bytes in repo: $total"
-          if [ "$total" = "55506972" ]; then
+          if [ "$total" = "55387806" ]; then
             cat full/adam-full.part* > "$A/adam.html"
             SIZE=$(stat -c%s "$A/adam.html")
             MD5=$(md5sum "$A/adam.html" | cut -d' ' -f1)
             echo "assembled: size=$SIZE md5=$MD5"
-            if [ "$SIZE" != "55506972" ] || [ "$MD5" != "52fd4d74f917ca25f1e1916448b356bb" ]; then
+            if [ "$SIZE" != "55387806" ] || [ "$MD5" != "8b9fd5afca5fe55ed117a13d13a6a37a" ]; then
               echo "::error::assembled HTML does not match the expected full-quality file"
               exit 1
             fi
@@ -74,9 +74,9 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1
-          name: دروس آدم — v1.1
+          tag_name: v1.2
+          name: دروس آدم — v1.2
           body: |
             نسخة أندرويد من دروس آدم — تعمل بدون إنترنت.
-            الجديد في v1.1: امتحان تدريبي لكل درس من الدروس الـ17 (Present Simple → Past Simple)، من 6 لـ8 أسئلة اختيار من متعدد، بدون وقت، والنتيجة بتظهر في آخر الامتحان بس، وينفع يعيده من الأول.
+            الجديد في v1.2: امتحان تدريبي لكل درس في التطبيق (دروس الكتاب والمعاصر والدروس الـ17)، و3 امتحانات شاملة على المنهج كله (25–27 سؤال لكل واحد) في قسم «امتحانات شاملة».
           files: app/build/outputs/apk/debug/app-debug.apk
